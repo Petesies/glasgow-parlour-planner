@@ -784,7 +784,7 @@ async function askAI(id){if(AI.state!=='ok'||AI.busy[id])return;const out=$('#ai
  finally{delete AI.busy[id];delete AI.ctl[id];const el=$('#ai-'+id);if(el){el.textContent=AI.last[id];el.hidden=false}applyAI()}}
 function fillInput(sc,q){const pr=(sc&&sc.properties)||{},req=(sc&&sc.required)||[],o={};
  for(const [k,v] of Object.entries(pr)){const t=v&&v.type;if(!req.includes(k)&&!/query|queries|objective|^q$/i.test(k))continue;
-  if(t==='string')o[k]=q;else if(t==='array')o[k]=[q,q.replace(/to let or for sale/,'to let')];else if((t==='integer'||t==='number')&&req.includes(k))o[k]=v.default!=null?v.default:10}
+  if(t==='string')o[k]=q;else if(t==='array'){const w=q.split(/\s+/).filter(Boolean);o[k]=[w.slice(0,6).join(' '),'cafe premises to let Glasgow','commercial unit for sale Glasgow']}else if((t==='integer'||t==='number')&&req.includes(k))o[k]=v.default!=null?v.default:10}
  if(!Object.keys(o).length)o.query=q;return o}
 function mcpErr(e){const c=e&&e.code;return ({server_not_connected:'Add the Parallel Search connector in claude.ai Settings, Connectors, then try again.',needs_reauth:'Reconnect Parallel Search in claude.ai Settings, Connectors.',
  not_in_manifest:'Parallel Search is not allowed for this page. Allow it when asked, then try again.',approval_required:'Approve the Parallel Search request when claude.ai asks, then try again.',selection_required:'Choose which Parallel Search connector to use when claude.ai asks.',
